@@ -1,0 +1,28 @@
+{
+  "name": "aspect-slots-test",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Playwright-based sanity test framework for Aspect Gaming launcher-loaded games (Slots / Keno / Roulette / Arcade / Plinko / Crash / Scratch Card).",
+  "scripts": {
+    "lint:tsc": "tsc --noEmit",
+    "fetch:games": "ts-node --transpile-only scripts/fetch-games.ts",
+    "test": "playwright test",
+    "test:sanity": "playwright test --project=sanity",
+    "test:smoke": "playwright test tests/sanity/api.spec.ts tests/sanity/launcher.spec.ts --project=sanity",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report",
+    "install:browsers": "playwright install --with-deps chromium"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^22.10.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}
